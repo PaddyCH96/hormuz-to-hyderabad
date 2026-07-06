@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+venv/
+notebooks/.ipynb_checkpoints/
+data/
+.planning/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.log
+visuals/

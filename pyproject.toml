@@ -1,0 +1,46 @@
+[project]
+name = "hormuz-to-hyderabad"
+version = "1.0.0-rc"
+description = "Geopolitical Crisis Dashboard - Hormuz Strait conflict impact on Indian markets"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app", "config", "utils"]
+omit = ["*/venv/*", "*/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "except Exception",
+    "def main\\(.*\\):",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "N802", "N803", "N806"]
+"app/models/scenario.py" = ["E501"]
+"app/services/scenario_engine.py" = ["E501"]
+"app/components/scenario_components.py" = ["E501"]
+"app/pages/scenario_simulator.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
