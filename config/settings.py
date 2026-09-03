@@ -21,3 +21,8 @@ def validate_environment():
 
 
 FRED_API_KEY = validate_environment()
+
+OLLAMA_ENDPOINT = os.getenv("OLLAMA_ENDPOINT", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3")
+CLOUD_API_KEY = os.getenv("CLOUD_API_KEY", "")
+CLOUD_API_PROVIDER = os.getenv("CLOUD_API_PROVIDER", "openai")

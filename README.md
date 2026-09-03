@@ -153,6 +153,8 @@ Navigate to `http://localhost:8501` in your browser. Five dashboard pages are av
 - Sector Heatmap
 - Scenario Simulator
 
+Plus a global **Ask the Analyst** chat panel in the sidebar for natural language queries about scenarios, sectors, and methodology.
+
 ---
 
 ## Testing
@@ -169,7 +171,7 @@ ruff check app/ config/ utils/ tests/
 mypy app/
 ```
 
-384 tests pass with 90% non-page code coverage. Full quality pipeline: ruff 0 errors, mypy 0 errors.
+418 tests pass with 90% non-page code coverage. Full quality pipeline: ruff 0 errors, mypy 0 errors.
 
 ---
 
@@ -180,10 +182,10 @@ hormuz-to-hyderabad/
 ├── app/                          # Streamlit application
 │   ├── app.py                    # Entry point, navigation
 │   ├── pages/                    # 5 dashboard page modules
-│   ├── components/               # 7 reusable UI components
-│   ├── services/                 # 7 business logic services
+│   ├── components/               # 8 reusable UI components
+│   ├── services/                 # 9 business logic services
 │   ├── repositories/             # CSV-backed data access
-│   └── models/                   # 27 typed data models
+│   └── models/                   # 30 typed data models
 ├── scripts/                      # CLI entry points
 │   ├── collect_data.py
 │   └── analyze_oil.py
@@ -195,14 +197,14 @@ hormuz-to-hyderabad/
 ├── utils/                        # Shared utilities
 │   ├── logging.py                # Structured logging
 │   └── validation.py             # Data validation
-├── tests/                        # 384 tests, 18 test files
+├── tests/                        # 418 tests, 20 test files
 │   ├── unit/                     # Unit tests
 │   ├── integration/              # Integration tests
 │   └── regression/               # Regression tests
 ├── fixtures/                     # Test fixture CSVs
 ├── data/                         # CSV datasets (generated)
 ├── config/                       # Centralized configuration
-├── requirements.txt              # 8 core dependencies
+├── requirements.txt              # 12 core dependencies
 └── pyproject.toml                # Project configuration
 ```
 
@@ -240,8 +242,10 @@ Comprehensive testing framework: 384 tests, 90% non-page coverage. pytest, cover
 ### Phase 6 — Scenario Intelligence & Forecast Engine ✅
 6 built-in scenarios, 4-horizon forecasting, impact propagation through dependency graph, comparative analysis, data-driven recommendations for 7 audience categories.
 
-### Phase 7 — Planned
-- **Ask the Analyst (RAG)** — Natural language query on scenario results and engine explanations
+### Phase 7 — Ask the Analyst (RAG) ✅
+Natural language query panel with hybrid LLM support (Ollama local → OpenAI/Anthropic cloud fallback). Includes pre-computed FAQ fallback, ChromaDB knowledge base, and contextual awareness of current page and active scenario.
+
+### Phase 8 — Planned
 - **Monte Carlo Simulation** — Probabilistic scenario forecasting
 - **Real sector ETF data** — Replace heuristic sensitivity profiles with yfinance
 
@@ -249,10 +253,11 @@ Comprehensive testing framework: 384 tests, 90% non-page coverage. pytest, cover
 
 ## Engineering Highlights
 
-- **384 automated tests** — 100% pass rate, 90% non-page code coverage
-- **27 typed data models** — All service boundaries are strongly typed with dataclasses
-- **7 services** — Modular, stateless, deterministic, independently testable
+- **418 automated tests** — 100% pass rate, 90% non-page code coverage
+- **30 typed data models** — All service boundaries are strongly typed with dataclasses
+- **9 services** — Modular, stateless, deterministic, independently testable
 - **5 dashboard pages** — Crisis Overview, Oil Price Shock, India Macro, Sector Heatmap, Scenario Simulator
+- **Ask the Analyst sidebar** — Global RAG chat panel on every page
 - **6 built-in scenarios** — Baseline, Escalation, Worst Case, Rapid Recovery, Supply Chain Recovery, Global Recession
 - **18 sector sensitivity profiles** — Each with oil, currency, inflation, FII sensitivities and import/export exposure
 - **14 economic dependencies** — Direct, indirect, and feedback relationship types

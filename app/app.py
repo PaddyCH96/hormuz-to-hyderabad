@@ -9,6 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
+from app.components.analyst_panel import render_analyst_panel
 from app.pages import (
     render_crisis_overview,
     render_india_macro,
@@ -28,17 +29,21 @@ PAGE_MAP = {
 
 def main():
     st.sidebar.title("Hormuz → Hyderabad")
+
     page = st.sidebar.radio(
         "Page",
-        options=[
-            "Crisis Overview",
-            "Oil Price Shock",
-            "India Macro Scorecard",
-            "Sector Heatmap",
-            "30-Day Scenario Model",
-            "Ask the Analyst",
-        ],
+        options=list(PAGE_MAP.keys()),
     )
+
+    # Set page context for the Analyst panel
+    st.session_state["current_page"] = page
+
+    # Clear stale scenario context when leaving the Scenario Simulator
+    if page != "30-Day Scenario Model":
+        st.session_state.pop("scenario_name", None)
+
+    # Render global analyst chat panel in sidebar
+    render_analyst_panel()
 
     render_fn = PAGE_MAP.get(page)
     if render_fn:

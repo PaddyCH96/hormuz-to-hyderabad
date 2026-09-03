@@ -36,6 +36,9 @@ select = ["E", "F", "W", "I", "N"]
 "app/services/scenario_engine.py" = ["E501"]
 "app/components/scenario_components.py" = ["E501"]
 "app/pages/scenario_simulator.py" = ["E501"]
+"config/faq.py" = ["E501"]
+"app/services/knowledge_base.py" = ["E501"]
+"tests/unit/test_rag_service.py" = ["E402", "E741"]
 
 [tool.mypy]
 python_version = "3.12"

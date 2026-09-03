@@ -1,3 +1,8 @@
+from .analyst import (
+    ChatMessage,
+    Conversation,
+    FAQEntry,
+)
 from .analytics import (
     CrisisAssessment,
     DataFreshness,
@@ -67,4 +72,7 @@ __all__ = [
     "TimeHorizon",
     "PropagationLevel",
     "BUILTIN_SCENARIOS",
+    "ChatMessage",
+    "Conversation",
+    "FAQEntry",
 ]

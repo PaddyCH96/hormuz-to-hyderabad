@@ -12,3 +12,6 @@ FII_CSV = DATA_DIR / "fii_flows.csv"
 NEWS_CSV = DATA_DIR / "news_headlines.csv"
 
 BRENT_CHART = VISUALS_DIR / "brent_shock.html"
+
+CHROMA_DIR = DATA_DIR / "chroma"
+KNOWLEDGE_BASE_DIR = DATA_DIR / "knowledge_base"
