@@ -1,10 +1,16 @@
 # Hormuz-to-Hyderabad
 
-**Hormuz-to-Hyderabad** is an AI-powered geopolitical and macroeconomic intelligence platform that analyzes how global events—such as disruptions in the Strait of Hormuz—propagate through the Indian economy and impact industries, businesses, and financial markets.
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue)](https://python.org)
+[![Tests](https://img.shields.io/badge/tests-418%20passing-brightgreen)](tests/)
+[![Lint](https://img.shields.io/badge/ruff-0%20errors-brightgreen)](https://docs.astral.sh/ruff/)
+[![Type Check](https://img.shields.io/badge/mypy-0%20errors-brightgreen)](https://mypy-lang.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Rather than simply visualizing historical data, the platform combines real-time market data, macroeconomic indicators, deterministic analytics, sector intelligence, and scenario simulation to help users understand **what is happening, why it is happening, and what could happen next**.
+**Hormuz-to-Hyderabad** is an AI-powered geopolitical and macroeconomic intelligence platform that analyzes how global events — such as disruptions in the Strait of Hormuz — propagate through the Indian economy and impact industries, businesses, and financial markets.
 
-The system continuously ingests data from multiple public sources, including Brent crude prices, USD/INR exchange rates, inflation data, foreign institutional investment (FII) flows, and global news feeds. It processes this information through a modular analytics engine to generate executive summaries, economic risk assessments, sector-level impact analysis, and forward-looking scenario simulations.
+Rather than simply visualizing historical data, the platform combines real-time market data, macroeconomic indicators, deterministic analytics, sector intelligence, scenario simulation, and a **conversational AI analyst** to help users understand **what is happening, why it is happening, and what could happen next**.
+
+The system continuously ingests data from multiple public sources, including Brent crude prices, USD/INR exchange rates, inflation data, foreign institutional investment (FII) flows, and global news feeds. It processes this information through a modular analytics engine to generate executive summaries, economic risk assessments, sector-level impact analysis, forward-looking scenario simulations, and natural language explanations via an embedded RAG chatbot.
 
 ---
 
@@ -14,43 +20,46 @@ The system continuously ingests data from multiple public sources, including Bre
 User (Browser)
      │
      ▼
-┌─────────────────────────────────────────────┐
-│  Streamlit Dashboard  (app/app.py)          │
-│  ┌─────────┐  ┌─────────────────────────┐   │
-│  │ Pages   │  │  Components             │   │
-│  │  • Crisis Overview (Phase 3)         │   │
-│  │  • Oil Price Shock                    │   │
-│  │  • India Macro Scorecard              │   │
-│  │  • Sector Heatmap (Phase 5)           │   │
-│  │  • Scenario Simulator (Phase 6)       │   │
-│  └────┬────┘  └─────────────────────────┘   │
-└───────┼──────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────────┐
-│  Service Layer  (app/services/)             │
-│  • MarketService       — Market data queries│
-│  • AnalysisService     — Oil analysis       │
-│  • AnalyticsService    — Risk scoring,      │
-│                          trends, insights   │
-│  • SectorImpactEngine  — 18-sector scoring  │
-│  • EconomicIntelligence— Sector heatmap     │
-│  • ScenarioEngine      — Simulation/forecast│
-│  • CollectionService   — External API fetch │
-└───────┬──────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────────┐
-│  Repository Layer (app/repositories)        │
-│  • CsvRepository  (CSV → DataFrame)         │
-└───────┬──────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────────┐
-│  Data Sources                               │
-│  FRED (Brent, CPI)  │  yfinance (USD/INR)  │
-│  NSE  (FII flows)   │  RSS (news)          │
-└─────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│  Streamlit Dashboard  (app/app.py)                        │
+│  ┌─────────────┐  ┌─────────────────────────────────┐     │
+│  │ Pages       │  │  Components                     │     │
+│  │  • Crisis Overview (Phase 3)                 │     │
+│  │  • Oil Price Shock                            │     │
+│  │  • India Macro Scorecard                      │     │
+│  │  • Sector Heatmap (Phase 5)                   │     │
+│  │  • Scenario Simulator (Phase 6)               │     │
+│  └─────────────┘  │  • Charts, Metrics, Risk, etc.  │     │
+│                  │  • Ask the Analyst 💬 (Phase 7) │     │
+│                  └─────────────────────────────────┘     │
+└───────────────────┬─────────────────────────────────────────┘
+                    │
+                    ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Service Layer  (app/services/)                             │
+│  • MarketService        — Market data queries               │
+│  • AnalysisService      — Oil analysis                    │
+│  • AnalyticsService     — Risk scoring, trends, insights  │
+│  • SectorImpactEngine   — 18-sector scoring                 │
+│  • EconomicIntelligence — Sector heatmap                    │
+│  • ScenarioEngine       — Simulation / forecast             │
+│  • CollectionService    — External API fetch              │
+│  • RagService           — LLM query + FAQ fallback          │
+│  • KnowledgeBase      — ChromaDB semantic search          │
+└───────────────────┬─────────────────────────────────────────┘
+                    │
+                    ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Repository Layer (app/repositories)                        │
+│  • CsvRepository  (CSV → DataFrame)                       │
+└───────────────────┬─────────────────────────────────────────┘
+                    │
+                    ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Data Sources                                               │
+│  FRED (Brent, CPI)  │  yfinance (USD/INR)                  │
+│  NSE  (FII flows)   │  RSS (news)                          │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### Design Principles
@@ -72,6 +81,7 @@ User (Browser)
 | **India Macro Scorecard** | INR, CPI, FII macro trends | Phase 2 |
 | **Sector Heatmap** | 18-sector impact scoring with grid/table/drill-down | Phase 5 |
 | **Scenario Simulator** | What-if modeling with 6 built-in scenarios, 4-horizon forecasts, impact propagation, and data-driven recommendations | Phase 6 |
+| **Ask the Analyst** | Natural language chat panel with hybrid LLM (Ollama → OpenAI/Anthropic) and FAQ fallback | Phase 7 |
 | **Data Quality Monitoring** | Freshness tracking with stale data warnings and confidence scoring | Phase 3 |
 
 ---
@@ -84,76 +94,66 @@ User (Browser)
 | Charts | Plotly | Interactive visualizations |
 | Data Processing | pandas | Data manipulation |
 | External APIs | fredapi, yfinance, requests, feedparser | Market data, news |
+| Vector DB | ChromaDB + sentence-transformers | RAG knowledge base |
+| LLM Integration | Ollama, OpenAI, Anthropic | Conversational analyst |
 | Testing | pytest, coverage, ruff, mypy | Quality pipeline |
 
 ---
 
-## Setup
-
-### Prerequisites
-
-- Python 3.12+
-- [A FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) (free)
-
-### Installation
+## Quick Start
 
 ```bash
-# Clone the repository
-git clone <repo-url>
+# 1. Clone the repository
+git clone https://github.com/PaddyCH96/hormuz-to-hyderabad.git
 cd hormuz-to-hyderabad
 
-# Create virtual environment
+# 2. Create virtual environment
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Install dependencies
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# Configure environment
+# 4. Configure environment
 cp .env.example .env
-# Edit .env and add your FRED_API_KEY
+# Edit .env and add your FRED_API_KEY (free at fred.stlouisfed.org)
+
+# 5. Collect data
+python scripts/collect_data.py
+
+# 6. Launch dashboard
+streamlit run app/app.py
 ```
 
-### Environment Variables
+Navigate to `http://localhost:8501`. Five dashboard pages + the **Ask the Analyst** sidebar are available.
+
+### Optional: Enable AI Analyst
+
+To use the conversational analyst with a local LLM:
+
+```bash
+# Install Ollama (https://ollama.com)
+ollama pull llama3
+ollama serve
+```
+
+Or add a cloud API key to `.env`:
+```bash
+CLOUD_API_KEY=sk-...
+CLOUD_API_PROVIDER=openai  # or "anthropic"
+```
+
+---
+
+## Environment Variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `FRED_API_KEY` | Yes | Federal Reserve Economic Data API key |
-
----
-
-## Running
-
-### 1. Collect Data
-
-```bash
-python scripts/collect_data.py
-```
-
-Downloads Brent crude (FRED), USD/INR (Yahoo Finance), India CPI (FRED), FII flows (NSE), and news headlines (RSS). Saves to `data/`.
-
-### 2. Generate Oil Analysis Chart
-
-```bash
-python scripts/analyze_oil.py
-```
-
-Reads `data/brent_crude.csv`, computes war impact metrics, generates interactive chart at `visuals/brent_shock.html`.
-
-### 3. Launch Dashboard
-
-```bash
-streamlit run app/app.py
-```
-
-Navigate to `http://localhost:8501` in your browser. Five dashboard pages are available:
-- Crisis Overview
-- Oil Price Shock
-- India Macro Scorecard
-- Sector Heatmap
-- Scenario Simulator
-
-Plus a global **Ask the Analyst** chat panel in the sidebar for natural language queries about scenarios, sectors, and methodology.
+| `OLLAMA_ENDPOINT` | No | Local Ollama URL (default: `http://localhost:11434`) |
+| `OLLAMA_MODEL` | No | Model name (default: `llama3`) |
+| `CLOUD_API_KEY` | No | OpenAI or Anthropic API key |
+| `CLOUD_API_PROVIDER` | No | `openai` or `anthropic` |
 
 ---
 
@@ -161,9 +161,10 @@ Plus a global **Ask the Analyst** chat panel in the sidebar for natural language
 
 ```bash
 # Run full test suite
-coverage run -m pytest tests/
+python -m pytest tests/
 
-# Run with coverage report
+# With coverage
+coverage run -m pytest tests/
 coverage report
 
 # Static analysis
@@ -171,7 +172,7 @@ ruff check app/ config/ utils/ tests/
 mypy app/
 ```
 
-418 tests pass with 90% non-page code coverage. Full quality pipeline: ruff 0 errors, mypy 0 errors.
+**418 tests** pass with 90% non-page code coverage. Full quality pipeline: ruff 0 errors, mypy 0 errors.
 
 ---
 
@@ -203,7 +204,8 @@ hormuz-to-hyderabad/
 │   └── regression/               # Regression tests
 ├── fixtures/                     # Test fixture CSVs
 ├── data/                         # CSV datasets (generated)
-├── config/                       # Centralized configuration
+├── docs/                         # Documentation & PRD
+├── .planning/                    # GSD planning artifacts
 ├── requirements.txt              # 12 core dependencies
 └── pyproject.toml                # Project configuration
 ```
@@ -224,30 +226,22 @@ hormuz-to-hyderabad/
 
 ## Roadmap
 
-### Phase 1 — Production Stability ✅
-Runtime bug fixes, centralized configuration, error handling for all external APIs, structured logging, dependency cleanup (147 → 8 packages).
+| Phase | Deliverable | Status |
+|-------|-------------|--------|
+| **Phase 1** | Production stability, centralized config, error handling, logging | ✅ |
+| **Phase 2** | Service/Repository architecture, typed models, modular pages | ✅ |
+| **Phase 3** | Analytics engine, deterministic risk scoring, Crisis Overview | ✅ |
+| **Phase 4** | Automated testing framework (418 tests, 90% coverage) | ✅ |
+| **Phase 5** | 18-sector scoring, economic dependency graph, Sector Heatmap | ✅ |
+| **Phase 6** | 6 built-in scenarios, 4-horizon forecasts, impact propagation | ✅ |
+| **Phase 7** | **Ask the Analyst (RAG)** — hybrid LLM, ChromaDB, FAQ fallback | ✅ |
+| **Phase 8** | Monte Carlo simulation, real sector ETF data | Planned |
 
-### Phase 2 — Architecture & Engineering Refactor ✅
-Service/Repository architecture, typed data models, modular page structure, README and documentation.
+---
 
-### Phase 3 — Analytics Engine & Crisis Overview ✅
-`AnalyticsService` with deterministic risk scoring, trend analysis, data freshness, insight generation. Crisis Overview dashboard page.
+## Case Study
 
-### Phase 4 — Automated Testing Framework ✅
-Comprehensive testing framework: 384 tests, 90% non-page coverage. pytest, coverage, ruff, mypy configured.
-
-### Phase 5 — Economic Intelligence & Sector Heatmap ✅
-18-sector sensitivity profiles, deterministic scoring engine, economic dependency graph, interactive sector heatmap page.
-
-### Phase 6 — Scenario Intelligence & Forecast Engine ✅
-6 built-in scenarios, 4-horizon forecasting, impact propagation through dependency graph, comparative analysis, data-driven recommendations for 7 audience categories.
-
-### Phase 7 — Ask the Analyst (RAG) ✅
-Natural language query panel with hybrid LLM support (Ollama local → OpenAI/Anthropic cloud fallback). Includes pre-computed FAQ fallback, ChromaDB knowledge base, and contextual awareness of current page and active scenario.
-
-### Phase 8 — Planned
-- **Monte Carlo Simulation** — Probabilistic scenario forecasting
-- **Real sector ETF data** — Replace heuristic sensitivity profiles with yfinance
+See [CASESTUDY.md](CASESTUDY.md) for a detailed walkthrough of the project genesis, architecture decisions, engineering challenges, and outcomes.
 
 ---
 
@@ -257,7 +251,7 @@ Natural language query panel with hybrid LLM support (Ollama local → OpenAI/An
 - **30 typed data models** — All service boundaries are strongly typed with dataclasses
 - **9 services** — Modular, stateless, deterministic, independently testable
 - **5 dashboard pages** — Crisis Overview, Oil Price Shock, India Macro, Sector Heatmap, Scenario Simulator
-- **Ask the Analyst sidebar** — Global RAG chat panel on every page
+- **Ask the Analyst sidebar** — Global RAG chat panel with semantic search over the knowledge base
 - **6 built-in scenarios** — Baseline, Escalation, Worst Case, Rapid Recovery, Supply Chain Recovery, Global Recession
 - **18 sector sensitivity profiles** — Each with oil, currency, inflation, FII sensitivities and import/export exposure
 - **14 economic dependencies** — Direct, indirect, and feedback relationship types
@@ -270,10 +264,10 @@ Natural language query panel with hybrid LLM support (Ollama local → OpenAI/An
 ## Known Limitations
 
 - **Sensitivity profiles are heuristic estimates** — not calibrated against real sector ETF data
-- **Deterministic point estimates** — no probabilistic or Monte Carlo modeling
+- **Deterministic point estimates** — no probabilistic or Monte Carlo modeling yet
 - **Static dependency graph** — economic relationships don't adapt to scenario conditions
 - **No CI/CD pipeline** — test suite is CI-ready but not automated
-- **Stale data** — all datasets exceed 90-day threshold; run `collect_data.py` before deployment
+- **Stale data** — datasets may exceed 90-day threshold; run `collect_data.py` before deployment
 - **FRED API key** — must be rotated before any public deployment
 - **No real-time data** — data is refreshed manually via collection scripts
 - **No persistence layer** — all data is file-based; no SQL database
@@ -282,4 +276,10 @@ Natural language query panel with hybrid LLM support (Ollama local → OpenAI/An
 
 ## License
 
-MIT License. See `LICENSE` for details.
+MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+> **GitHub Repo Description (update manually):**
+> 
+> *AI-ready geopolitical and macroeconomic intelligence platform with RAG-powered analyst chat. Analyzes how global events like Strait of Hormuz disruptions affect India's economy, financial markets, and 18 key sectors — featuring deterministic scenario simulation, sector heatmaps, and natural language query via hybrid LLM (Ollama/OpenAI/Anthropic).*
